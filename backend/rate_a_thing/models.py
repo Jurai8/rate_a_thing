@@ -74,6 +74,9 @@ class Rating(models.Model):
         decimal_places=1,
         validators=[MinValueValidator(1.0), MaxValueValidator(10.0)],
     )
+
+    review = models.TextField(blank=True, default="")
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
