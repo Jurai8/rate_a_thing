@@ -25,5 +25,30 @@ class UserTests(APITestCase):
         self.assertEqual(user.username, 'Charles')
         self.assertEqual(user.email, 'charlie.mutsh@gmail.com')
         self.assertTrue(user.check_password('Oathbringer4@'))
-        self.assertNotIn('password', response.data)        
+        self.assertNotIn('password', response.data)
 
+    def test_login_user(self):
+        user = User.objects.create_user(
+            username = 'Charles',
+            email = 'charlie.mutsh@gmail.com',
+            password = 'Oathbringer4@'
+        )
+
+        url = reverse('login')
+        data = {
+            'username': 'Charles',
+            'password': 'Oathbringer4@'
+        }
+
+        response = self.client.post(url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['user_id'], str(user.id))
+        self.assertEqual(self.client.session['_auth_user_id'], str(user.id))
+
+    def test_fail_create_user(self):
+            ...
+
+
+
+
+ 
